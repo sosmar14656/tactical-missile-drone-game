@@ -1,0 +1,136 @@
+@import "tailwindcss";
+
+@custom-variant short (@media (max-height: 560px));
+
+@theme {
+  --color-ink: #161814;
+  --color-panel: #1e211b;
+  --color-raised: #2b2f26;
+  --color-line: #444938;
+  --color-bone: #efe9d9;
+  --color-dim: #b3ae9b;
+  --color-sand: #e8cf8a;
+  --color-signal: #ff6426;
+  --color-good: #a9c877;
+  --font-sans: "Vazirmatn Variable", Tahoma, sans-serif;
+  --font-display: "Lalezar", "Vazirmatn Variable", sans-serif;
+}
+
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background: var(--color-ink);
+  color: var(--color-bone);
+  font-family: var(--font-sans);
+}
+
+button {
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-sand);
+  outline-offset: 2px;
+}
+
+dialog {
+  color: inherit;
+}
+
+dialog::backdrop {
+  background: rgb(12 13 10 / 0.62);
+}
+
+@layer components {
+  .panel {
+    background: rgb(30 33 27 / 0.93);
+    border: 1px solid var(--color-line);
+    border-radius: 6px;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    padding-inline: 1rem;
+    border-radius: 5px;
+    border: 1px solid var(--color-line);
+    background: var(--color-raised);
+    font-weight: 600;
+    white-space: nowrap;
+    transition: background-color 0.15s, border-color 0.15s, transform 0.1s;
+  }
+
+  .btn:hover:not(:disabled) {
+    border-color: var(--color-sand);
+  }
+
+  .btn:active:not(:disabled) {
+    transform: translateY(1px);
+  }
+
+  .btn:disabled {
+    opacity: 0.5;
+  }
+
+  .btn-primary {
+    background: var(--color-signal);
+    border-color: var(--color-signal);
+    color: #1b0d05;
+  }
+
+  .btn-primary:hover:not(:disabled) {
+    background: #ff7d47;
+    border-color: #ff7d47;
+  }
+
+  .btn-icon {
+    width: 44px;
+    padding: 0;
+  }
+
+  .thin-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-line) transparent;
+  }
+
+  .no-scroll {
+    scrollbar-width: none;
+  }
+}
+
+.safe-t {
+  padding-top: max(0.6rem, env(safe-area-inset-top));
+}
+
+.safe-b {
+  padding-bottom: max(0.6rem, env(safe-area-inset-bottom));
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(24px);
+    opacity: 0;
+  }
+}
+
+.sheet[open] {
+  animation: rise 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sheet[open] {
+    animation: none;
+  }
+}
